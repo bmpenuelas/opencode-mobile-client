@@ -22,7 +22,11 @@ const LOCALES = [
 
 export default defineConfig({
   version: 1,
-  capacitor: { platforms: ['android', 'ios'] },
+  // vue-tsc -b, then vite build: the same two steps the build script ran.
+  vue: { typecheck: 'build' },
+  // Live reload serves the app on this machine's private address so a phone on the same network can reach it,
+  // and uses a dev server that is already running on the port instead of failing on it.
+  capacitor: { platforms: ['android', 'ios'], live: { host: 'auto', port: 5173, reuseServer: true } },
   android: { appId: 'com.logicedge.opencodemobile' },
   store: {
     root: 'store',
